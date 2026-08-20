@@ -1,0 +1,114 @@
+/* Rainbow theme for Starlight
+   Overrides Starlight's accent and background color tokens with a
+   vibrant rainbow palette, and adds a rainbow gradient to key surfaces. */
+
+:root {
+	/* Purple/magenta driven accent scale */
+	--sl-color-accent-low: #3a1a4d;
+	--sl-color-accent: #b026ff;
+	--sl-color-accent-high: #ffb3f0;
+
+	/* Rainbow gradient reused across the theme */
+	--rainbow-gradient: linear-gradient(
+		90deg,
+		#ff4d4d 0%,
+		#ffa64d 16%,
+		#ffee4d 33%,
+		#4dff88 50%,
+		#4dd2ff 66%,
+		#4d6bff 83%,
+		#b34dff 100%
+	);
+}
+
+/* Light theme tweaks */
+:root[data-theme='light'] {
+	--sl-color-accent-low: #ffd6f5;
+	--sl-color-accent: #c026d3;
+	--sl-color-accent-high: #6b1a5c;
+}
+
+/* Rainbow gradient site title */
+.site-title,
+a.site-title {
+	background: var(--rainbow-gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+	font-weight: 800;
+}
+
+/* Rainbow top border on the header */
+header.header {
+	border-bottom: 3px solid transparent;
+	border-image: var(--rainbow-gradient) 1;
+}
+
+/* Rainbow gradient headings in main content */
+.sl-markdown-content h1,
+.sl-markdown-content h2 {
+	background: var(--rainbow-gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+	width: fit-content;
+}
+
+/* Rainbow underline accent on links within content */
+.sl-markdown-content a {
+	text-decoration-color: #b026ff;
+	text-underline-offset: 3px;
+}
+
+/* Rainbow gradient bar on the left of blockquotes / asides */
+.sl-markdown-content blockquote,
+.sl-markdown-content .starlight-aside {
+	border-inline-start: 4px solid transparent;
+	border-image: var(--rainbow-gradient) 1;
+}
+
+/* Hero action buttons get a rainbow gradient */
+.hero .action.primary {
+	background: var(--rainbow-gradient);
+	border: none;
+	color: #fff;
+	font-weight: 700;
+}
+
+/* Rainbow gradient on the hero tagline */
+.hero .tagline {
+	background: var(--rainbow-gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+}
+
+/* Animated rainbow gradient across the full-width top of the page */
+.page {
+	position: relative;
+}
+
+.page::before {
+	content: '';
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 4px;
+	background: var(--rainbow-gradient);
+	background-size: 200% 100%;
+	animation: rainbow-slide 6s linear infinite;
+	z-index: 100;
+}
+
+@keyframes rainbow-slide {
+	0% {
+		background-position: 0% 50%;
+	}
+	100% {
+		background-position: 200% 50%;
+	}
+}
