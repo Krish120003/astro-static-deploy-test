@@ -1,0 +1,91 @@
+:root {
+  --sl-color-accent-low: #24104f;
+  --sl-color-accent: #a855f7;
+  --sl-color-accent-high: #f0abfc;
+  --sl-color-white: #fff8ff;
+  --sl-color-gray-1: #f2e9f5;
+  --sl-color-gray-2: #cdbed2;
+  --sl-color-gray-3: #8e7f95;
+  --sl-color-gray-4: #554a5b;
+  --sl-color-gray-5: #302936;
+  --sl-color-gray-6: #1b1720;
+  --sl-color-black: #110d15;
+}
+
+[data-theme='light'] {
+  --sl-color-accent-low: #fce7f3;
+  --sl-color-accent: #c026d3;
+  --sl-color-accent-high: #701a75;
+  --sl-color-white: #1f1724;
+  --sl-color-gray-1: #302936;
+  --sl-color-gray-2: #554a5b;
+  --sl-color-gray-3: #8e7f95;
+  --sl-color-gray-4: #cdbed2;
+  --sl-color-gray-5: #f2e9f5;
+  --sl-color-gray-6: #fff8ff;
+  --sl-color-black: #fff8ff;
+}
+
+:root::before {
+  content: '';
+  display: block;
+  height: 0.3rem;
+  background: linear-gradient(
+    90deg,
+    #ef4444 0%,
+    #f97316 16%,
+    #eab308 32%,
+    #22c55e 48%,
+    #06b6d4 64%,
+    #3b82f6 80%,
+    #a855f7 100%
+  );
+}
+
+.sl-markdown a:not(:where(.not-content *)) {
+  text-decoration-color: #06b6d4;
+  text-decoration-thickness: 0.12em;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 10% -2rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7);
+  opacity: 0.9;
+}
+
+.card {
+  border-top: 0.2rem solid transparent;
+  border-image: linear-gradient(90deg, #f97316, #eab308, #22c55e, #06b6d4, #a855f7) 1;
+}
+
+.card:nth-child(2n) {
+  border-image: linear-gradient(90deg, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444) 1;
+}
+
+.card:nth-child(3n) {
+  border-image: linear-gradient(90deg, #3b82f6, #a855f7, #ef4444, #f97316, #eab308) 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::after {
+    background-size: 200% 100%;
+    animation: rainbow-shift 8s linear infinite;
+  }
+
+  @keyframes rainbow-shift {
+    to { background-position: 200% 0; }
+  }
+}
+
+@media (max-width: 50rem) {
+  :root::before { height: 0.2rem; }
+  .hero::after { inset-inline: 0; }
+}
